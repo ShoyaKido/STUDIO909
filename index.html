@@ -398,14 +398,30 @@
 <script>
 (function(){
   // 表示する場所。上から順に、キャラクターをランダムに割り当てます
+  // top：縦の位置（セクションの高さに対する％。キャラクターの中心が来る位置）。省略すると50（真ん中）
   var SLOTS = [
-    { section: 'news',    side: 'right' },  // お知らせの右
-    { section: 'game',    side: 'left'  },  // 開発タイトルの左
-    { section: 'company', side: 'right' }   // 企業情報の右
+    { section: 'news',    side: 'right' },            // お知らせの右
+    { section: 'game',    side: 'left',  top: 32 },   // 開発タイトルの左（上寄り：トレーラーの横）
+    { section: 'game',    side: 'right', top: 76 },   // 開発タイトルの右（下寄り：ロゴの帯の横）
+    { section: 'company', side: 'left'  }             // 企業情報の左
   ];
   var CHARAS = {{ site.data.chara | jsonify }} || [];
   var pc = window.matchMedia('(min-width: 1280px)');
   var placed = false;
+  var shown = [];      // 表示したキャラクター（画面幅が変わったときの大きさの調整用）
+  var GAP = 48;        // 本文の枠からキャラクターまでの距離（CSSの 100% + 48px と同じ値）
+  var EDGE = 16;       // 画面の端から最低限あける余白
+
+  // 横幅の広い画像（腕を広げたポーズなど）が余白に収まらないときだけ、収まる高さまで小さくする
+  function fit(item){
+    var img = item.img, height = item.height;
+    if (!img.naturalWidth || !img.naturalHeight) return;
+    var r = img.parentNode.getBoundingClientRect();
+    var room = (item.side === 'right' ? document.documentElement.clientWidth - r.right : r.left) - GAP - EDGE;
+    var ratio = img.naturalWidth / img.naturalHeight;
+    if (room > 0 && height * ratio > room) height = Math.floor(room / ratio);
+    img.style.height = height + 'px';
+  }
 
   function shuffle(list){
     for (var i = list.length - 1; i > 0; i--){
@@ -443,10 +459,13 @@
       img.decoding = 'async';
       img.loading = 'lazy';
       img.setAttribute('data-side', slot.side);
-      img.style.height = (c.height || 380) + 'px';
-      img.onload = function(){ img.classList.add('is-shown'); };
+      if (slot.top != null) img.style.top = 'calc(' + slot.top + '% + 24px)';
+      var item = { img: img, side: slot.side, height: c.height || 380 };
+      img.style.height = item.height + 'px';
+      img.onload = function(){ fit(item); img.classList.add('is-shown'); };
       img.src = '/chara/' + file;
       section.appendChild(img);
+      shown.push(item);
     });
   }
 
@@ -454,6 +473,13 @@
   // 画面幅を広げてPC幅になったときにも表示する
   if (pc.addEventListener) pc.addEventListener('change', place);
   else if (pc.addListener) pc.addListener(place);
+  // 画面幅が変わったら、余白に収まるように大きさを調整し直す
+  var resizing = false;
+  window.addEventListener('resize', function(){
+    if (resizing) return;
+    resizing = true;
+    requestAnimationFrame(function(){ resizing = false; shown.forEach(fit); });
+  });
 })();
 </script>
 {% endif %}

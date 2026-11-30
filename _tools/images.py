@@ -8,7 +8,7 @@
 キャラクター:
     python3 _tools/images.py chara 元画像 chara/kia-angry.webp --height 383
     余白を切り詰め → 白背景に焼き込み（透過なし）→ 高さ = 表示の高さ × 1.25 → WebP
-    --height は chara.yml の height（教師380・キア383・ポーラ301）
+    --height は chara.yml の height（教師355・キア383・ポーラ260・車掌428）
 
 元画像（透過PNG・高解像度）はリポジトリの外に置き、コミットしないこと。
 

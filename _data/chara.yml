@@ -1,18 +1,20 @@
 # =============================================
 # STUDIO909 キャラクター（PCのみ表示）
 # ---------------------------------------------
-# お知らせの右・開発タイトルの左・企業情報の右に、
-# ここに書いたキャラクターがランダムな並びで表示されます。
+# お知らせの右・開発タイトルの左（上寄り）・開発タイトルの右（下寄り）・企業情報の左の4か所に、
+# ここに書いたキャラクターがランダムな並びで表示されます（5人以上いるときは毎回4人を選びます）。
 # 表情はページを開くたびにランダムで変わります（前回と同じ表情は避けます）。
 # 画像は chara/ フォルダに入れてください。
 #
 # name   : キャラクター名（管理用。表情の記録にも使うので、他と重ならない名前に）
-# height : 画面上の高さ（px）。3人の縮尺がそろうように、教師380pxを基準にしています
-# images : chara/ フォルダ内のファイル名（表情ごと）。1つだけでもOK
+# height : 画面上の高さ（px）。キャラクターデザインの身長比（size.png）に合わせ、キア383pxを基準にしています
+#          ポーラはしゃがんだ姿なので、立ったときの身長と頭の大きさの両方から換算しています
+#          横幅の広い画像（腕を広げたポーズなど）は、画面の余白に収まらないときだけ自動で小さく表示されます
+# images : chara/ フォルダ内のファイル名（表情ごと）。1つだけでもOK。表情ごとにポーズが違ってもOK
 # =============================================
 
 - name: 教師
-  height: 380
+  height: 355
   images:
     - teacher-normal.webp
     - teacher-smile.webp
@@ -30,10 +32,19 @@
     - kia-surprise.webp
 
 - name: ポーラ
-  height: 301
+  height: 260
   images:
     - paula-normal.webp
     - paula-smile.webp
     - paula-puzzled.webp
     - paula-pout.webp
     - paula-surprise.webp
+
+- name: 車掌
+  height: 428
+  images:
+    - conductor-normal.webp
+    - conductor-smile.webp
+    - conductor-shh.webp
+    - conductor-troubled.webp
+    - conductor-surprise.webp
