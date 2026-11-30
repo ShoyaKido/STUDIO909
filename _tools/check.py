@@ -226,6 +226,17 @@ def check_repo():
         src = (ROOT / page).read_text(encoding="utf-8")
         if not re.match(r"\A---\s*\n---\s*\n", src):
             err(f"{page}: 先頭の --- の2行がありません（お知らせなどが表示されなくなる）")
+    # 404ページはどのURLでも表示されるので、画像やリンクは「/」から始まる書き方にする
+    page404 = ROOT / "404.html"
+    if page404.exists():
+        src = page404.read_text(encoding="utf-8")
+        for m in re.finditer(r'(?:src|href)="([^"]*)"', src):
+            url = m.group(1)
+            if not url.startswith(("/", "http://", "https://", "mailto:", "#", "data:")):
+                err(f"404.html: {url} は「/」から始まる書き方にする（どのURLでも表示されるため）")
+            elif url.startswith("/") and not url.startswith("//") and url != "/":
+                if not (ROOT / url.lstrip("/").split("?")[0]).exists():
+                    err(f"404.html: {url} のファイルがありません")
     config = yaml.safe_load((ROOT / "_config.yml").read_text(encoding="utf-8")) or {}
     excluded = set(config.get("exclude") or [])
     for f in ("README.md", "CLAUDE.md"):
