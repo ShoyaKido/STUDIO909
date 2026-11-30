@@ -3,3 +3,5 @@
 title: STUDIO909合同会社
 exclude:
   - README.md
+  - CLAUDE.md
+  - _tools

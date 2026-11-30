@@ -74,6 +74,16 @@ PCで見たとき（画面の幅が1280px以上）だけ、本文の左右の余
 | `_data/chara.yml` | キャラクター（名前・高さ・表情の画像） |
 | `chara/` | キャラクターの画像（表情ごと） |
 | `hero.webm` / `hero.mp4` / `hero_poster.webp` | トップの動画 |
+| `CLAUDE.md` | Claudeに更新を頼むときの運用ルール（サイトには公開されない） |
+| `_tools/` | チェック・プレビュー・画像変換のスクリプト（サイトには公開されない） |
+
+## Claudeで更新する
+
+チャットで頼めば、Claudeが `CLAUDE.md` の手順で変更し、プレビューを見せてからmainに反映します。手で編集したあとに確認だけしたいときは、次のコマンドも使えます。
+
+- `python3 _tools/check.py`：お知らせ・ロゴ・キャラクターの書き方や画像の仕様をチェック
+- `python3 _tools/preview.py`：PC幅・スマホ幅のスクリーンショットを `/tmp/studio909-preview/` に出力
+- `python3 _tools/images.py award|chara …`：ロゴ・キャラクターの画像をこのREADMEのルールどおりに変換
 
 ## 権利表記
 
