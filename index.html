@@ -267,9 +267,6 @@
     header{padding:4px 0 16px}
     header .doc{padding:0 3vw;container-type:inline-size}
     .tagline{font-size:clamp(12px, 4.25cqi, 16px)}
-  }
-  @media (max-width:360px){
-    .btn.demo-cta{gap:8px;padding-inline:6px}
     section{padding-top:40px}
     .news{max-height:300px}
     .news-item{flex-wrap:wrap;gap:0 12px}
@@ -278,6 +275,9 @@
     .actions .btn{flex:1 1 auto;text-align:center}
   }
   /* 横向きのスマホなどでも紹介文と体験版ボタンが最初の画面に収まるようにする */
+  @media (max-width:360px){
+    .btn.demo-cta{gap:8px;padding-inline:6px}
+  }
   @media (max-height:560px){
     .tagline{line-height:1.65}
     .btn.demo-cta{margin-top:12px;min-height:48px}
