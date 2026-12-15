@@ -265,8 +265,11 @@
   @media (max-width:560px){
     .hero{height:min(62vh, 118vw)}
     header{padding:4px 0 16px}
-    header .doc{padding:0 3vw}
-    .tagline{font-size:clamp(13px, 4vw, 16px)}
+    header .doc{padding:0 3vw;container-type:inline-size}
+    .tagline{font-size:clamp(12px, 4.25cqi, 16px)}
+  }
+  @media (max-width:360px){
+    .btn.demo-cta{gap:8px;padding-inline:6px}
     section{padding-top:40px}
     .news{max-height:300px}
     .news-item{flex-wrap:wrap;gap:0 12px}
