@@ -9,6 +9,21 @@
 # tag は MEDIA / SNS / EVENT のいずれか
 # =============================================
 
+- date: 2026.12.04
+  tag: EVENT
+  title: 韓国で開催の「Anime X Game Festival 2026」に出展しました（JETRO協力）
+  url: https://x.com/STUDIO909info/status/2129139593845080112
+
+- date: 2026.12.04
+  tag: EVENT
+  title: 台湾・台北で開催の「G-EIGHT GAME SHOW 2026」に出展しました（ドリコム協力）
+  url: https://x.com/STUDIO909info/status/2128742912976707867
+
+- date: 2026.12.01
+  tag: EVENT
+  title: インディーゲーム番組「INDIE Live Expo 2026.12.1」にて紹介されました
+  url: https://x.com/STUDIO909info/status/2127729319594385550
+
 - date: 2026.11.21
   tag: SNS
   title: 中国・上海で開催の「WePlay Expo 2026」に出展しました（ドリコム協力）
