@@ -30,7 +30,7 @@ import yaml
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FRONT_MATTER = re.compile(r"\A---\s*\n.*?^---\s*\n", re.S | re.M)
 VIEWPORTS = {"pc": (1440, 900), "sp": (390, 844)}
-SECTIONS = ["news", "game", "company"]
+SECTIONS = ["news", "game", "achievements", "company"]
 
 
 def load_site():
